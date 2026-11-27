@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Turn your files into links your AI can access.">
+  <title>ContextDrop — Files, ready for AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ContextDrop home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 16.5 12 21l5-4.5M12 20V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5.5 14.5A6.5 6.5 0 0 1 7 1.7a7 7 0 0 1 13.1 3.1A5.5 5.5 0 0 1 19 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>context<span class="brand-accent">drop</span></span>
+    </a>
+
+    <div class="header-right">
+      <span class="availability">
+        <span class="status-dot"></span>
+        Simple file sharing
+      </span>
+      <a class="header-link" href="#how-it-works">How it works</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-icon">✳</span>
+          FILES, READY FOR AI
+        </div>
+
+        <h1>Give your AI<br>the <span class="gradient-text">whole picture.</span></h1>
+
+        <p class="hero-description">
+          Turn your files into shareable links that AI tools can access.
+          No complicated setup. Just upload, copy, and share.
+        </p>
+
+        <div class="trust-points">
+          <span>
+            <svg viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            No login required
+          </span>
+          <span>
+            <svg viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Automatic expiry
+          </span>
+        </div>
+      </div>
+
+      <section class="upload-card" aria-label="File upload">
+        <div class="card-heading">
+          <div>
+            <h2>Upload your files</h2>
+            <p>Bring your documents together in one place.</p>
+          </div>
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files or drop them here">
+          <input type="file" id="file-input" multiple hidden
+            accept=".pdf,.txt,.md,.csv,.png,.jpg,.jpeg,.webp,.gif,.docx,.xlsx,.pptx">
+
+          <div class="upload-symbol">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 21V7m0 0-5 5m5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 20v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <h3>Drop files here</h3>
+          <p>or <button type="button" class="browse-button" id="browse-button">browse files</button> from your device</p>
+          <span class="dropzone-hint">Up to 5 files · 25 MB per file</span>
+        </div>
+
+        <div class="file-section" id="file-section" hidden>
+          <div class="file-section-heading">
+            <span>Selected files <span id="file-count" class="count-badge">0</span></span>
+            <button type="button" class="text-button" id="clear-files">Remove all</button>
+          </div>
+          <div class="file-list" id="file-list"></div>
+          <div class="file-total" id="file-total"></div>
+        </div>
+
+        <div class="retention-section">
+          <div class="retention-label">
+            <div>
+              <span class="setting-title">Link expiration</span>
+              <span class="setting-description">Choose how long your links stay available.</span>
+            </div>
+            <span class="clock-icon">
+              <svg viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10 5.8V10l2.8 1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+          <select id="retention" aria-label="Link expiration">
+            <option value="1">1 hour</option>
+            <option value="24">24 hours</option>
+            <option value="168" selected>7 days</option>
+            <option value="336">14 days</option>
+            <option value="720">30 days</option>
+          </select>
+        </div>
+
+        <div class="error-message" id="error-message" role="alert" hidden></div>
+
+        <button type="button" class="upload-button" id="upload-button" disabled>
+          <span>Preview upload</span>
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="progress-section" id="progress-section" hidden>
+          <div class="progress-heading">
+            <span id="progress-label">Preparing preview...</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="result-section" id="result-section" hidden>
+          <div class="result-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Upload flow preview complete</h3>
+          <p>This is a demonstration only. Your files have not been uploaded or stored.</p>
+
+          <div class="future-link">
+            <span class="future-link-label">DIRECT FILE LINK</span>
+            <span>Available after cloud storage is connected</span>
+          </div>
+          <div class="future-link">
+            <span class="future-link-label">SHARE PAGE</span>
+            <span>Available after backend integration</span>
+          </div>
+
+          <p class="expiry-note" id="expiry-note"></p>
+          <button type="button" class="secondary-button" id="upload-another">Start over</button>
+        </div>
+
+        <div class="demo-note">
+          <svg viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M10 9v4m0-6v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Frontend demo. Files stay in your browser and are not uploaded.
+        </div>
+      </section>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="section-heading">
+        <span class="eyebrow">HOW IT WORKS</span>
+        <h2>Less file juggling. More doing.</h2>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-number">01</span>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Add your files</h3>
+          <p>Select documents, images, spreadsheets, or other supported formats.</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-number">02</span>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M8 12h8m-4-4 4 4-4 4M5 5h14v14H5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Get a link</h3>
+          <p>Files will be hosted and made available through direct public URLs.</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-number">03</span>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M8 12.5 10.5 15 16 9.5M5 4h14v16H5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Share with AI</h3>
+          <p>Paste the link into an AI tool that supports fetching external URLs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="privacy-note">
+      <div class="privacy-icon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 3 5 6v5c0 4.5 2.9 7.9 7 10 4.1-2.1 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h3>Sharing should be intentional.</h3>
+        <p>In the finished service, anyone with a public link will be able to access its file. Avoid uploading sensitive or confidential information.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 16.5 12 21l5-4.5M12 20V9M5.5 14.5A6.5 6.5 0 0 1 7 1.7a7 7 0 0 1 13.1 3.1A5.5 5.5 0 0 1 19 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>context<span class="brand-accent">drop</span></span>
+    </a>
+    <span>Making files easier to share.</span>
+    <span>© 2026 ContextDrop</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
